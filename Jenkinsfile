@@ -89,6 +89,17 @@ print('contrato /recomendacoes OK:', resposta['modeloVersao'])
             }
         }
 
+        stage('Deploy (Fake / Simulado)') {
+            steps {
+                echo "=== EXECUTANDO FAKE DEPLOY (IA) ==="
+                echo "Artefato: gameeducator-ia:${IMAGE_TAG}"
+                sh """
+                    echo '[Fake Deploy] Simulando deploy do microservico de IA...'
+                    echo '[Fake Deploy] Fake deploy de IA concluido com SUCESSO!'
+                """
+            }
+        }
+
         stage('Publish') {
             when { branch 'main' }
             steps {
