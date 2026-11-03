@@ -41,7 +41,7 @@ curl -s localhost:8000/recomendacoes -H 'Content-Type: application/json' -d '{"a
   "missoes":[{"missaoId":1,"titulo":"Fracoes","totalDesafios":2,"desafiosAcertados":1,"tentativas":3,"xpTotal":20}]}'
 ```
 
-## CI
+## CI / CD
 
-`Jenkinsfile` proprio (pipeline independente do Core): testes na imagem, imagem de runtime e smoke do contrato.
-O job `gameeducator-ia` e criado pelo Jenkins local do `gameeducator-backend/jenkins`.
+`Jenkinsfile` próprio (pipeline independente do Core): execução de testes na imagem Docker, validação do quality gate de cobertura (90%), build da imagem de runtime, smoke test do contrato HTTP e estágio de Fake Deploy para homologação simulada.
+O job `gameeducator-ia` é criado e orquestrado automaticamente pelo Jenkins local do `gameeducator-backend/jenkins`.
