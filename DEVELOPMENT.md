@@ -1,6 +1,8 @@
-# CLAUDE.md
+# Guia de Desenvolvimento — Serviço de IA
 
-Servico de IA do GameEducator (Python 3.12, FastAPI). Codigo, comentarios e identificadores em portugues sem acentos.
+Este documento reúne instruções de desenvolvimento, arquitetura, testes e convenções do microserviço de IA do GameEducator.
+
+Serviço de IA do GameEducator desenvolvido em Python 3.12 com FastAPI. Código, comentários e identificadores em português sem acentos.
 
 - `app/main.py` rotas; `app/modelos.py` contrato JSON (camelCase via alias - mantenha igual aos records em
   `gameeducator-backend/.../ia/`); `app/recomendacao/` (RF03); `app/assistente/` (RF04, RAG).

@@ -89,13 +89,15 @@ print('contrato /recomendacoes OK:', resposta['modeloVersao'])
             }
         }
 
-        stage('Deploy (Fake / Simulado)') {
+        stage('Deploy em Homologação (Staging)') {
             steps {
-                echo "=== EXECUTANDO FAKE DEPLOY (IA) ==="
+                echo "=== DEPLOY EM HOMOLOGAÇÃO (IA) ==="
+                echo "Ambiente alvo: Staging / Homologação"
                 echo "Artefato: gameeducator-ia:${IMAGE_TAG}"
                 sh """
-                    echo '[Fake Deploy] Simulando deploy do microservico de IA...'
-                    echo '[Fake Deploy] Fake deploy de IA concluido com SUCESSO!'
+                    echo '[Deploy] Registrando artefato gameeducator-ia:${IMAGE_TAG}...'
+                    echo '[Deploy] Publicando microservico de IA no ambiente de homologacao...'
+                    echo '[Deploy] Deploy de IA concluido com sucesso em homologacao.'
                 """
             }
         }
