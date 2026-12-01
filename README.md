@@ -26,7 +26,10 @@ docker build -f docker/ia.Dockerfile -t gameeducator-ia .   # imagem de runtime
 
 | Variavel | Padrao | Uso |
 |---|---|---|
-| `IA_LLM_PROVEDOR` | `extrativo` | `ollama` usa um LLM local (`IA_OLLAMA_URL`, `IA_OLLAMA_MODELO`); se falhar, cai no extrativo |
+| `IA_LLM_PROVEDOR` | `extrativo` | `ollama` usa um LLM local; se falhar ou estourar o timeout, cai no extrativo. A stack (`docker-compose.yml` do backend) liga o `ollama` |
+| `IA_OLLAMA_URL` | `http://localhost:11434` | endereco do Ollama |
+| `IA_OLLAMA_MODELO` | `qwen2.5:3b` | modelo usado na geracao (o mesmo dos agentes do Core) |
+| `IA_OLLAMA_TIMEOUT_S` | `10` | limite da chamada ao Ollama; fica abaixo do timeout do Core para o assistente (15 s) |
 | `IA_ATRASO_ARTIFICIAL_MS` | `0` | lab: atrasa as rotas de negocio para provocar timeout no Core |
 | `IA_ADMIN_HABILITADO` | `false` | lab: habilita `PUT /admin/atraso` (nunca fora do laboratorio) |
 

@@ -43,7 +43,9 @@ def ollama(pergunta: str, contexto: list[DocumentoDoCurso]) -> str:
               f"o material abaixo. Se nao estiver no material, diga que nao sabe.\n\nMaterial:\n{material}\n\n"
               f"Pergunta: {pergunta}")
     resposta = httpx.post(f"{config.ollama_url}/api/generate",
-                          json={"model": config.ollama_modelo, "prompt": prompt, "stream": False},
+                          json={"model": config.ollama_modelo, "prompt": prompt, "stream": False,
+                                # sem "raciocinio" visivel (qwen3): resposta direta e mais rapida
+                                "think": False},
                           timeout=config.ollama_timeout_s)
     resposta.raise_for_status()
     return resposta.json()["response"].strip()

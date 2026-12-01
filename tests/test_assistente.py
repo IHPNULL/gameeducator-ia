@@ -57,7 +57,7 @@ def test_ollama_e_usado_quando_configurado(monkeypatch):
     chamadas = []
 
     def falso_post(url, json, timeout):
-        chamadas.append((url, json["model"]))
+        chamadas.append((url, json["model"], json["think"]))
         return httpx.Response(200, json={"response": " Resposta do LLM "}, request=httpx.Request("POST", url))
 
     monkeypatch.setattr(geracao.httpx, "post", falso_post)
@@ -66,6 +66,7 @@ def test_ollama_e_usado_quando_configurado(monkeypatch):
 
     assert (texto, provedor) == ("Resposta do LLM", "ollama")
     assert chamadas[0][0].endswith("/api/generate")
+    assert chamadas[0][2] is False
 
 
 def test_llm_indisponivel_degrada_para_extrativo(monkeypatch):
